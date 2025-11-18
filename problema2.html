@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema 2</title>
+</head>
+<body>
+    <ul>
+		<li><a href="problema1.html">Problema 1</a></li>
+		<li><a href="problema2.html">Problema 2</a></li>
+		<li><a href="problema3.html">Problema 3</a></li>
+		<li><a href="problema4.html">Problema 4</a></li>
+	</ul><br>
+	<h1>Problema 2</h1>
+	<p>Insertar cifra de 3 digitos</p>
+	<form action="">
+		<label for="cifra">Cifra:</label>
+		<input type="number" min="100" max="999" id="cifra" name="cifra">
+		<button type="button" id="insertar">Insertar</button>
+	</form>
+	<br><br>
+	<p>Tu categoria es: </p> <p id="categoria"></p>
+	<script> 
+	let cifra;
+	let categoriaa;
+	let sum;
+	document.getElementById("insertar").onclick = function(){
+		cifra = document.getElementById("cifra").value;
+		sum = 0;
+		if(cifra.split('').length != 3){
+	     	document.getElementById("categoria").textContent = `La cifra debe ser de tres digitos!!`
+		} else {
+		cifra.split('').forEach(element => {
+			if((Number(element) % 2) == 0){
+				sum += 1;
+			}
+		});
+		if(sum == 3){
+			categoriaa = "Director General";
+		}
+		else if(sum == 2){
+			categoriaa = "Directivo";
+		}
+		else if(sum == 1){
+			categoriaa = "Staff";
+		}
+		else {
+			categoriaa = "Seguridad";
+		}
+		document.getElementById("categoria").textContent = `${categoriaa}`
+	}
+	} </script>
+</body>
+</html>
